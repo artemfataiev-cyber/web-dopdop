@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Шахові фігури</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .panel { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .board { display: grid; grid-template-columns: repeat(8, 48px); border: 2px solid #333; }
+    .cell { width: 48px; height: 48px; border: none; padding: 0; font-size: 28px; cursor: pointer; background: #f0d9b5; }
+    .dark { background: #b58863; }
+    .move { background: #bbf7d0; outline: 1px solid #15803d; outline-offset: -1px; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <button data-piece="pishak">♙ Пішак</button>
+    <button data-piece="tura">♖ Тура</button>
+    <button data-piece="kin">♘ Кінь</button>
+    <button data-piece="slon">♗ Слон</button>
+    <button data-piece="ferz">♕ Ферзь</button>
+    <button data-piece="korol">♔ Король</button>
+    <button id="clearBtn">Очистити</button>
+  </div>
+  <div id="board" class="board"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
