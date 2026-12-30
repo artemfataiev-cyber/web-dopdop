@@ -6,10 +6,14 @@
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .panel { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .wrap { display: flex; gap: 10px; align-items: flex-start; }
     .board { display: grid; grid-template-columns: repeat(8, 48px); border: 2px solid #333; }
     .cell { width: 48px; height: 48px; border: none; padding: 0; font-size: 28px; cursor: pointer; background: #f0d9b5; }
     .dark { background: #b58863; }
     .move { background: #bbf7d0; outline: 1px solid #15803d; outline-offset: -1px; }
+    .colors { display: flex; flex-direction: column; gap: 6px; }
+    .color { width: 32px; height: 32px; border: 2px solid #333; cursor: pointer; padding: 0; }
+    .active { outline: 3px solid #15803d; }
   </style>
 </head>
 <body>
@@ -22,7 +26,13 @@
     <button data-piece="korol">♔ Король</button>
     <button id="clearBtn">Очистити</button>
   </div>
-  <div id="board" class="board"></div>
+  <div class="wrap">
+    <div id="board" class="board"></div>
+    <div class="colors">
+      <button class="color active" data-color="white" style="background:#fff"></button>
+      <button class="color" data-color="black" style="background:#222"></button>
+    </div>
+  </div>
   <script src="script.js" defer></script>
 </body>
 </html>

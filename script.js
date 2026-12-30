@@ -1,9 +1,15 @@
 const boardEl = document.getElementById("board");
 const clearBtn = document.getElementById("clearBtn");
 
-const ICONS = { pishak: "♙", tura: "♖", kin: "♘", slon: "♗", ferz: "♕", korol: "♔" };
+const ICONS = {
+  white: { pishak: "♙", tura: "♖", kin: "♘", slon: "♗", ferz: "♕", korol: "♔" },
+  black: { pishak: "♟", tura: "♜", kin: "♞", slon: "♝", ferz: "♛", korol: "♚" }
+};
 let selectedType = "ferz";
+let color = "white";
 let piecePos = null;
+
+const canPlace = (r) => selectedType !== "pishak" || (color === "white" ? r < 7 : r > 0);
 
 function addRay(moves, r, c, dr, dc) {
   let nr = r + dr, nc = c + dc;
@@ -22,26 +28,26 @@ function getMoves(type, r, c) {
 
   switch (type) {
     case "pishak":
-      pushIfInside(r - 1, c);
-      if (r === 6) pushIfInside(r - 2, c);
+      if (color === "white") {
+        pushIfInside(r - 1, c);
+        if (r === 6) pushIfInside(r - 2, c);
+      } else {
+        pushIfInside(r + 1, c);
+        if (r === 1) pushIfInside(r + 2, c);
+      }
       break;
-
     case "tura":
       for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) addRay(moves, r, c, dr, dc);
       break;
-
     case "kin":
       for (const [dr, dc] of [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]) pushIfInside(r + dr, c + dc);
       break;
-
     case "slon":
       for (const [dr, dc] of [[1,1],[1,-1],[-1,1],[-1,-1]]) addRay(moves, r, c, dr, dc);
       break;
-
     case "ferz":
       for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) addRay(moves, r, c, dr, dc);
       break;
-
     case "korol":
       for (let dr = -1; dr <= 1; dr++) {
         for (let dc = -1; dc <= 1; dc++) {
@@ -55,6 +61,7 @@ function getMoves(type, r, c) {
 
 function render() {
   boardEl.innerHTML = "";
+  if (piecePos && !canPlace(piecePos.r)) piecePos = null;
   const moves = piecePos ? getMoves(selectedType, piecePos.r, piecePos.c) : [];
 
   for (let r = 0; r < 8; r++) {
@@ -63,9 +70,10 @@ function render() {
       btn.className = "cell";
       if ((r + c) % 2 === 1) btn.classList.add("dark");
       if (moves.includes(r + "," + c)) btn.classList.add("move");
-      if (piecePos && piecePos.r === r && piecePos.c === c) btn.textContent = ICONS[selectedType];
+      if (piecePos && piecePos.r === r && piecePos.c === c) btn.textContent = ICONS[color][selectedType];
 
       btn.onclick = () => {
+        if (!canPlace(r)) return;
         piecePos = { r, c };
         render();
       };
@@ -75,15 +83,17 @@ function render() {
 }
 
 document.querySelectorAll("[data-piece]").forEach(btn => {
+  btn.onclick = () => { selectedType = btn.dataset.piece; render(); };
+});
+
+document.querySelectorAll("[data-color]").forEach(btn => {
   btn.onclick = () => {
-    selectedType = btn.dataset.piece;
+    color = btn.dataset.color;
+    document.querySelectorAll("[data-color]").forEach(b => b.classList.toggle("active", b === btn));
     render();
   };
 });
 
-clearBtn.onclick = () => {
-  piecePos = null;
-  render();
-};
+clearBtn.onclick = () => { piecePos = null; render(); };
 
 render();
